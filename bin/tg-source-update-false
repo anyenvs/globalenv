@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -e
+[ -n "${DEBUG}" ] && { export PS4='+ [${BASH_SOURCE##*/}:${LINENO}] ' ; set -x; }
+
+export TG_NO_AUTO_APPROVE=true
+export TG_SOURCE_UPDATE=false
+exec time "$(dirname `which $0`)/../bin/tgenv" exec terragrunt "$@"
+result=$?;
+unset TG_SOURCE_UPDATE TG_NO_AUTO_APPROVE
+
+echo =======================================================
+echo $( TZ='America/New_York' date ) EST
+echo $( TZ='America/Los_Angeles' date ) PST
+echo $( TZ='UTC' date )
+
+exit $result
