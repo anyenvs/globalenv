@@ -98,9 +98,9 @@ case $(test ${#_URLS[@]} -gt 1 -a "${#_URLS[@]}" != "0" ; echo $?) in
     *) ## other scenario ;;
 esac
 done
-test -n "${GLOBALENV_REPOS[${binary}_script]}" && ( eval "${GLOBALENV_REPOS[${binary}_script]}" >&2 || { [ -n "${ENV_DEBUG}" ] || rm -rf ${dst_path} ; error_and_die "Install failed"; } )
-test -n "${GLOBALENV_REPOS[${binary}_postscript]}" && ( eval "${GLOBALENV_REPOS[${binary}_postscript]}" >&2 || { [ -n "${ENV_DEBUG}" ] || rm -rf ${dst_path} ; error_and_die "Install failed"; } )
-chmod +x "${dst_path}/bin"/${GLOBALENV_REPOS[${binary}_bin]:-*} || error_and_die "Install failed";
+test -n "${GLOBALENV_REPOS[${binary}_script]}" && ( eval "${GLOBALENV_REPOS[${binary}_script]}" >&2 || { [ -n "${ENV_DEBUG}" ] || ( read -p "Delete ${dst_path} [Crtl-C to keep] ?" ) ; rm -rf ${dst_path} ; error_and_die "[env-install:101] Install failed "; } )
+test -n "${GLOBALENV_REPOS[${binary}_postscript]}" && ( eval "${GLOBALENV_REPOS[${binary}_postscript]}" >&2 || { [ -n "${ENV_DEBUG}" ] || rm -rf ${dst_path} ; error_and_die "[env-install:102] Install failed"; } )
+chmod +x "${dst_path}/bin"/${GLOBALENV_REPOS[${binary}_bin]:-*} || error_and_die "[env-install:103] Install failed";
 
 # Autocompletion
 GLOBALENV_BIN=${GLOBALENV_REPOS[${binary}_bin]:-${binary}}
